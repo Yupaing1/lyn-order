@@ -1,0 +1,61 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>注文一覧</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f5f6fa;
+        margin: 40px;
+      }
+      h1 {
+        color: #2f3542;
+      }
+      table {
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      th {
+        background: #3742fa;
+        color: white;
+        padding: 10px 16px;
+        text-align: left;
+      }
+      td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #dfe4ea;
+      }
+      tr:hover {
+        background: #f1f2f6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>注文一覧</h1>
+    <table border="1">
+      <tr>
+        <th>ID</th>
+        <th>顧客名</th>
+        <th>タイトル</th>
+        <th>数量</th>
+        <th>ステータス</th>
+        <th>納期</th>
+        <th>操作</th>
+      </tr>
+      <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.customer}"></td>
+        <td th:text="${order.title}"></td>
+        <td th:text="${order.quantity}"></td>
+        <td th:text="${order.status}"></td>
+        <td th:text="${order.deadline}"></td>
+        <td>
+          <a th:href="@{/orders/edit(id=${order.id})}">編集</a>
+          <a th:href="@{/orders/delete(id=${order.id})}">削除</a>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
